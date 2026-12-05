@@ -1,109 +1,61 @@
-# Pip's Pizza — Interactive Ordering Assistant
+# Pip’s Pizza Ordering Assistant
 
-A conversational pizza ordering website supporting voice, text,
-and interactive controls.
+SOFE 4850U · Ontario Tech University · Fall 2026 · Group 10  
+Aryan Kumar, Qian Qiu, and Mohit Gajula
 
-**Ontario Tech University**  
-SOFE 4850U — User Interface and Experience Design  
-Fall 2026 | Group 10
+Pip is a desktop prototype for ordering pizza by voice, text, or on-screen choices. Orders, payments, and pickup or delivery estimates are simulated.
 
-## Overview
+## Start from the downloaded ZIP
 
-Pip guides customers through the pizza ordering process using
-a conversational interface, live order summary, and simulated checkout.
+1. On the GitHub **main** branch, choose **Code → Download ZIP**.
+2. Extract the ZIP and open its top-level folder, usually `UI_Project-main`.
+3. Open the `pip-prototype` folder. It contains `index.html`, `css`, and `js`. Keep these files together.
 
-## Features
+### Text mode (fastest)
 
-- Voice recognition and spoken responses
-- Text input and suggested responses
-- Hands-free ordering
-- Natural language processing
-- Pickup and delivery options
-- Real-time order summary and pricing
-- Address validation and error recovery
-- Individual order modifications
-- Simulated payment and order confirmation
-- Estimated pickup and delivery times
-- Keyboard accessibility and reduced-motion support
+Double-click `pip-prototype/index.html` to open it in your browser. Choose **Type my answers**. You can type responses or click the suggested answers. This mode needs no installation, terminal, or internet connection.
 
-## Getting Started
+### Voice mode
 
-No external dependencies or build process are required.
+Use desktop **Google Chrome**, a working microphone, an internet connection for speech recognition, and **Python 3** to serve the files locally. The app needs no API key, package install, or build step.
 
-Clone the repository:
+1. Open a terminal **inside the extracted `pip-prototype` folder** (the folder containing `index.html`).
+2. Start the local server using the command for your computer.
 
-    git clone https://github.com/kingsleyqiu/UI_Project.git
-    cd UI_Project/pip-prototype
+   **Windows (PowerShell or Command Prompt)**
 
-Start the local server:
+   ```powershell
+   py -3 -m http.server 8765 --bind 127.0.0.1
+   ```
 
-    python3 -m http.server 8765 --bind 127.0.0.1
+   If `py` is unavailable but `python --version` reports Python 3, use `python -m http.server 8765 --bind 127.0.0.1` instead.
 
-Open http://localhost:8765 in Google Chrome.
+   **macOS or Linux**
 
-Allow microphone access to enable voice interaction.
-Voice recognition requires an internet connection.
+   ```sh
+   python3 -m http.server 8765 --bind 127.0.0.1
+   ```
 
-## Technologies
+3. Keep the terminal open and visit <http://127.0.0.1:8765> in Chrome.
+4. Choose **Talk to Pip**. Allow microphone access when Chrome prompts you. If Pip is waiting for your answer, click the mic next to the answer box. Use **Read replies aloud** to control spoken replies.
+5. When finished, press **Ctrl+C** in the terminal to stop the server.
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and animations |
-| JavaScript | Application logic |
-| Web Speech API | Speech recognition and synthesis |
-| Natural Language Processing | Intent and order extraction |
-| Node.js | Automated unit testing |
-| Figma | Interface design |
+If the browser shows a directory listing instead of Pip, restart the server from the folder that contains `index.html`. If port 8765 is in use, replace it with 8766 in the command and open <http://127.0.0.1:8766>. If the mic is blocked, check Chrome’s site permissions or continue by typing in the same answer field.
 
-## Project Structure
+## Try a complete order
 
-    UI_Project/
-    ├── README.md
-    ├── .gitignore
-    ├── docs/
-    ├── screenshots/
-    └── pip-prototype/
-        ├── index.html
-        ├── css/
-        │   └── styles.css
-        ├── js/
-        │   ├── app.js
-        │   ├── menu.js
-        │   ├── nlu.js
-        │   └── voice.js
-        ├── tests/
-        │   └── nlu.test.js
-        ├── conversation-flow.md
-        └── README.md
+Choose **Pickup → Medium → Thin crust → Pepperoni → 1 → Demo card**. At review, check the order ticket and select **Place order**. Pip shows a simulated order number, pickup time, and location. You can also speak or type **“a medium thin crust pepperoni pizza for pickup”** and answer the remaining questions.
 
-## Testing
+To try error recovery at the toppings step, enter **“pepperoni and anchovies”**. Pip explains that anchovies are unavailable and offers **Just pepperoni** while keeping the selected size and crust. If speech recognition gets a word wrong, edit the displayed text or press **Esc** to stop the timed send. If it has already sent, use **Edit** on the order ticket.
 
-Run the natural language processing tests using Node.js 18 or later:
+## Project files and optional tests
 
-    cd pip-prototype
-    node --test tests/nlu.test.js
+- [Conversation flow and demo scenarios](pip-prototype/conversation-flow.md)
+- [Prototype documentation](pip-prototype/README.md)
+- [System design](docs/system-design.md)
+- [Original project scope](docs/original-project-scope.md)
+- [Figma design](https://www.figma.com/design/jpanhlrVfSLkbHgu6wJa6c?node-id=2-80)
 
-## Documentation
+To run the language parser tests, open a terminal in `pip-prototype` and run `node --test tests/nlu.test.js` with Node.js 18 or later. Node.js is only needed for these tests.
 
-- [Prototype Documentation](pip-prototype/README.md)
-- [Conversation Flow and Demo Script](pip-prototype/conversation-flow.md)
-- [System Design](docs/system-design.md)
-- [Original Project Scope (Historical)](docs/original-project-scope.md)
-- [Figma Design](https://www.figma.com/design/jpanhlrVfSLkbHgu6wJa6c?node-id=2-80)
-
-## Team
-
-- Aryan Kumar
-- Qian Qiu
-- Mohit Gajula
-
-## Development Workflow
-
-Changes are developed on individual branches and integrated
-into main through pull requests.
-
-## Disclaimer
-
-This application is an academic prototype. Payments, order
-processing, and delivery estimates are simulated.
+Project changes are developed on individual branches and integrated into `main` through pull requests.
